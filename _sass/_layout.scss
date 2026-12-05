@@ -403,3 +403,25 @@
     border-top: darkgray 1px solid;
     padding-top: 1em;
 }
+
+.paper-page-number {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    padding: 4px 11px;
+    border-radius: 1em;
+    background: rgba(255, 255, 255, 0.92);
+    color: $text-color;
+    box-shadow: 0 1px 4px rgba(30, 25, 35, 0.12);
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    &.is-visible { opacity: 1; visibility: visible; }
+    @media (prefers-reduced-motion: no-preference) {
+        transition: opacity 150ms ease-out, visibility 0s linear 150ms;
+        &.is-visible { transition-delay: 0s; }
+    }
+}

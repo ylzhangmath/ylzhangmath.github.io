@@ -3,11 +3,67 @@
 }
 
 .home-illustration {
+  position: relative;
   float: right;
   width: 240px;
   max-width: 40%;
   height: auto;
   margin: 0 0 20px 28px;
+
+  img { display: block; width: 100%; height: auto; }
+
+  .saddle-wireframe, .surface-toggle {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .saddle-wireframe {
+    opacity: 0;
+    fill: none;
+    stroke: rgba($text-color, 0.55);
+    stroke-width: 0.9;
+    stroke-linecap: round;
+
+    .mesh-edge { stroke: $text-color; stroke-width: 1.35; }
+    .mesh-section { stroke: $brand-color; stroke-width: 2; }
+  }
+
+  .surface-toggle {
+    cursor: pointer;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: $brand-color;
+    font: inherit;
+    touch-action: manipulation;
+    -webkit-user-select: none;
+    user-select: none;
+    &:focus-visible { outline: 2px solid $brand-color; outline-offset: 3px; }
+  }
+
+  .surface-hint {
+    position: absolute;
+    inset: auto 0 0;
+    text-align: center;
+    font-size: 13px;
+    line-height: 1.25;
+  }
+
+  &.show-wireframe {
+    img { opacity: 0; }
+    .saddle-wireframe { opacity: 1; }
+    .surface-toggle {
+      cursor: grab;
+      touch-action: pinch-zoom;
+      &:active { cursor: grabbing; }
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    img, .saddle-wireframe { transition: opacity 180ms ease-out; }
+  }
 }
 
 @include media-query($on-palm) {

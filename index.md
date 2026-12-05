@@ -5,15 +5,7 @@ research_intro: My research interests lie at the intersection of numerical analy
 
 <p class="mobile-research-intro">{{ page.research_intro }}</p>
 
-<img
-  class="home-illustration"
-  src="{{ '/images/geometric-flow-480.webp' | relative_url }}"
-  srcset="{{ '/images/geometric-flow-480.webp' | relative_url }} 480w, {{ '/images/geometric-flow-720.webp' | relative_url }} 720w"
-  sizes="(max-width: {{ site.mobile_breakpoint }}) 180px, 240px"
-  width="480"
-  height="600"
-  alt="Ink-wash illustration of a geometric surface"
-/>
+{% include home-surface.html %}
 
 Welcome to my homepage!
 

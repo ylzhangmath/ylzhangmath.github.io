@@ -18,6 +18,22 @@ document.addEventListener("webviewerloaded", async (event) => {
     defaultZoomValue: window.matchMedia("(max-width: {{ site.mobile_breakpoint }})").matches ? "page-width" : "auto"
   });
   await viewer.initializedPromise;
+  viewer.eventBus.on("documentinit", () => {
+    const indicator = document.querySelector(".paper-page-number");
+    let hideTimer;
+    function hideAfterPause() {
+      clearTimeout(hideTimer);
+      hideTimer = setTimeout(() => indicator.classList.remove("is-visible"), 1000);
+    }
+    viewer.eventBus.on("pagechanging", ({ pageNumber }) => {
+      indicator.textContent = pageNumber + " / " + viewer.pagesCount;
+      indicator.classList.add("is-visible");
+      hideAfterPause();
+    });
+    viewerDocument.getElementById("viewerContainer").addEventListener("scroll", () => {
+      if (indicator.classList.contains("is-visible")) hideAfterPause();
+    }, { passive: true });
+  }, { once: true });
   try {
     await viewer.open({ url: new URL(frame.dataset.pdf, document.baseURI).href });
   } catch {
