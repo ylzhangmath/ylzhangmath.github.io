@@ -262,6 +262,30 @@
     }
 }
 
+.research-page {
+    .post-header { margin-bottom: $spacing-unit * 0.6; }
+    .post-content h2 { font-size: 24px; }
+}
+
+.translation-title {
+    font-size: 20px;
+    line-height: 1.4;
+    margin-bottom: 6px;
+}
+
+.translation-description {
+    line-height: 1.5;
+    color: #454149;
+
+    a {
+        color: inherit;
+        text-decoration: underline;
+        text-underline-offset: 0.15em;
+
+        &:hover, &:focus-visible { color: $brand-color; }
+    }
+}
+
 .publication-list {
     margin-left: 0;
     padding-inline-start: 1.9em;
