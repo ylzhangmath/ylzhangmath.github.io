@@ -14,13 +14,13 @@ $base-line-height: 1.25;
 
 $spacing-unit:     30px;
 
-$text-color:       #111;
-$background-color: #fdfdfd;
-$brand-color:      #4c2c84;
+$text-color:       #262522;
+$background-color: #faf9f6;
+$brand-color:      #58466c;
 
-$grey-color:       #828282;
-$grey-color-light: lighten($grey-color, 40%);
-$grey-color-dark:  darken($grey-color, 25%);
+$grey-color:       #716d68;
+$grey-color-light: #e3e0da;
+$grey-color-dark:  #42403d;
 
 $on-palm:          {{ site.mobile_breakpoint }};
 $on-laptop:        800px;
