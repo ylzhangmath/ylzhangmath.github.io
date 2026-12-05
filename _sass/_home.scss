@@ -1,0 +1,29 @@
+.mobile-research-intro {
+  display: none;
+}
+
+.home-illustration {
+  float: right;
+  width: 240px;
+  max-width: 40%;
+  height: auto;
+  margin: 0 0 20px 28px;
+}
+
+@include media-query($on-palm) {
+  .mobile-research-intro {
+    display: block;
+  }
+
+  .desktop-research-intro {
+    display: none;
+  }
+
+  .home-illustration {
+    float: none;
+    display: block;
+    width: 180px;
+    max-width: 80%;
+    margin: 0 auto 24px;
+  }
+}
