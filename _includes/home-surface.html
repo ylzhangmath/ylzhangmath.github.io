@@ -1,0 +1,13 @@
+<div class="home-illustration">
+  <img src="{{ '/images/geometric-flow-480.webp' | relative_url }}"
+    srcset="{{ '/images/geometric-flow-480.webp' | relative_url }} 480w, {{ '/images/geometric-flow-720.webp' | relative_url }} 720w"
+    sizes="(max-width: {{ site.mobile_breakpoint }}) 180px, 240px"
+    width="480" height="600" alt="Ink-wash illustration of a geometric surface">
+  <svg class="saddle-wireframe" viewBox="0 0 240 300" width="240" height="300" aria-hidden="true" focusable="false"></svg>
+  <button type="button" class="surface-toggle" aria-label="Interactive saddle surface" aria-pressed="false"
+    aria-describedby="surface-instructions" hidden>
+    <span class="surface-hint">View in 3D</span>
+  </button>
+  <span id="surface-instructions" hidden>Activate to switch between ink and wireframe. Drag or use the arrow keys to rotate the wireframe. Escape returns to the ink illustration.</span>
+</div>
+<script type="module">{% include home-surface.js %}</script>
