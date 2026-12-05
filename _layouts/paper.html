@@ -4,16 +4,24 @@
   <body class="paper-reader">
     {% assign pdf = page.pdf %}
     {% unless pdf contains '://' %}{% assign pdf = pdf | relative_url %}{% endunless %}
-    <iframe class="paper-document" title="{{ page.title | escape }}" data-viewer="{{ '/assets/pdfjs-' | relative_url }}{{ site.data.pdfjs.version }}/web/viewer.html?file=" hidden></iframe>
+    <iframe class="paper-document" title="{{ page.title | escape }}" data-pdf="{{ pdf | escape }}"
+      data-viewer="{{ '/assets/pdfjs-' | relative_url }}{{ site.data.pdfjs.version }}/web/viewer.html?file="
+      data-style-href="{{ '/css/paper-viewer.css' | relative_url }}" hidden></iframe>
     <noscript>
       <style>.paper-reader > noscript { display: contents; }</style>
       <iframe class="paper-document" src="{{ pdf | escape }}" title="{{ page.title | escape }}"></iframe>
     </noscript>
     <nav class="paper-tools" aria-label="Paper tools">
-      <a href="{{ '/publication/' | relative_url }}#{{ page.list_anchor | default: page.slug }}">← Publication</a>
-      <a class="paper-source" href="{{ pdf | escape }}">Open PDF</a>
-      <button type="button" hidden>Copy link</button>
-      <span role="status"></span>
+      <a href="{{ '/publication/' | relative_url }}#{{ page.list_anchor | default: page.slug }}" aria-label="Back to publications" title="Back to publications">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m11 5-7 7 7 7M4 12h16"/></svg>
+      </a>
+      <button type="button" aria-label="Copy link" title="Copy link" hidden>
+        <svg class="link-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="m10 13.5 4-4M8.5 10.5l-2 2a4 4 0 0 0 5.7 5.7l2.1-2.1M15.5 13.5l2-2a4 4 0 0 0-5.7-5.7l-2.1 2.1"/>
+        </svg>
+        <svg class="copied-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12 4.5 4.5L19 7"/></svg>
+      </button>
+      <span role="status" aria-atomic="true"></span>
     </nav>
     <script>{% include paper-share.js %}</script>
   </body>
