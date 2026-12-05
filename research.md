@@ -2,8 +2,10 @@
 layout: page
 title: Research
 permalink: /research/
+page_class: research-page
 ---
-## Research Interests <br>
+## Research Interests
+{: #research-interests-}
 
 Computational methods and analysis in geometric flows, solid-state dewetting;
 
