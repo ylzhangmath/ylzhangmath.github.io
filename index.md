@@ -39,7 +39,11 @@ research_intro: My research interests lie at the intersection of numerical analy
 
 <img
   class="home-illustration"
-  src="https://github.com/user-attachments/assets/0339839c-16da-4031-b143-5013d7518a20"
+  src="{{ '/images/geometric-flow-480.webp' | relative_url }}"
+  srcset="{{ '/images/geometric-flow-480.webp' | relative_url }} 480w, {{ '/images/geometric-flow-720.webp' | relative_url }} 720w"
+  sizes="(max-width: 600px) 180px, 240px"
+  width="480"
+  height="600"
   alt="Ink-wash illustration of a geometric surface"
 />
 
