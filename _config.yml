@@ -15,3 +15,14 @@ plugins:
 # Build settings
 markdown: kramdown
 mobile_breakpoint: 600px
+
+collections:
+  papers:
+    output: true
+    permalink: /publication/:name/
+defaults:
+  - scope:
+      type: papers
+      path: ""
+    values:
+      layout: paper

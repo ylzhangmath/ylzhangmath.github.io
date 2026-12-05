@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+  {% include head.html %}
+  <body class="paper-reader">
+    {% assign pdf = page.pdf %}
+    {% unless pdf contains '://' %}{% assign pdf = pdf | relative_url %}{% endunless %}
+    <iframe class="paper-document" title="{{ page.title | escape }}" data-viewer="{{ '/assets/pdfjs-' | relative_url }}{{ site.data.pdfjs.version }}/web/viewer.html?file=" hidden></iframe>
+    <noscript>
+      <style>.paper-reader > noscript { display: contents; }</style>
+      <iframe class="paper-document" src="{{ pdf | escape }}" title="{{ page.title | escape }}"></iframe>
+    </noscript>
+    <nav class="paper-tools" aria-label="Paper tools">
+      <a href="{{ '/publication/' | relative_url }}#{{ page.list_anchor | default: page.slug }}">← Publication</a>
+      <a class="paper-source" href="{{ pdf | escape }}">Open PDF</a>
+      <button type="button" hidden>Copy link</button>
+      <span role="status"></span>
+    </nav>
+    <script>{% include paper-share.js %}</script>
+  </body>
+</html>
