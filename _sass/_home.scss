@@ -12,23 +12,14 @@
 
   img { display: block; width: 100%; height: auto; }
 
-  .saddle-wireframe, .surface-toggle {
+  .ink-model, .surface-toggle {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
   }
 
-  .saddle-wireframe {
-    opacity: 0;
-    fill: none;
-    stroke: rgba($text-color, 0.55);
-    stroke-width: 0.9;
-    stroke-linecap: round;
-
-    .mesh-edge { stroke: $text-color; stroke-width: 1.35; }
-    .mesh-section { stroke: $brand-color; stroke-width: 2; }
-  }
+  .ink-model { opacity: 0; }
 
   .surface-toggle {
     cursor: pointer;
@@ -51,9 +42,9 @@
     line-height: 1.25;
   }
 
-  &.show-wireframe {
+  &.show-model {
     img { opacity: 0; }
-    .saddle-wireframe { opacity: 1; }
+    .ink-model { opacity: 1; }
     .surface-toggle {
       cursor: grab;
       touch-action: pinch-zoom;
@@ -62,7 +53,7 @@
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    img, .saddle-wireframe { transition: opacity 180ms ease-out; }
+    img, .ink-model { transition: opacity 180ms ease-out; }
   }
 }
 
