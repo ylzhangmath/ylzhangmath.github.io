@@ -9,8 +9,9 @@ googlescholar: https://scholar.google.com/citations?user=wlRQLtwAAAAJ&hl=en
 # orcid: https://orcid.org/0000-0002-2462-0269
 # github_username:  zacmcgee
 #permalink: /blog/:year/:month/:title.html
-gems:
+plugins:
   - jekyll-sitemap
 
 # Build settings
 markdown: kramdown
+mobile_breakpoint: 600px

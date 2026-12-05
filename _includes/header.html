@@ -2,14 +2,13 @@
 
   <div class="wrapper">
 
-    <a class="site-title" href="{{ site.baseurl }}/">{{ site.title }}</a>
+    <a class="site-title" href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>{{ site.title }}</a>
 
     <nav class="site-nav">
       {% capture navigation_links %}
-        <a class="page-link" href="/research/">Research</a>
-        <a class="page-link" href="/publication/">Publication</a>
-        <a class="page-link" href="/note/">Note</a>
-        <a class="page-link" href="/Curriculum_Vitae.pdf">CV</a>
+        {% for item in site.data.navigation %}
+          <a class="page-link" href="{{ item.url | relative_url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.label }}</a>
+        {% endfor %}
       {% endcapture %}
       <div class="desktop-links">{{ navigation_links }}</div>
 

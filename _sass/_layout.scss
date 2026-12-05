@@ -35,6 +35,13 @@
         color: $text-color;
         line-height: $base-line-height;
 
+        &[aria-current="page"] {
+            text-decoration: underline;
+            text-decoration-color: $brand-color;
+            text-decoration-thickness: 1px;
+            text-underline-offset: 0.3em;
+        }
+
         // Gaps between nav items, but not on the first one
         &:not(:first-child) {
             margin-left: 20px;
@@ -244,6 +251,20 @@
         @include media-query($on-laptop) {
             font-size: 18px;
         }
+    }
+}
+
+.publication-list {
+    margin-left: 0;
+    padding-inline-start: 1.9em;
+    line-height: 1.45;
+
+    li::marker {
+        content: "[" counter(list-item) "]  ";
+    }
+
+    li + li {
+        margin-top: $spacing-unit / 2;
     }
 }
 
