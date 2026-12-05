@@ -1,0 +1,5 @@
+{%- assign paper = site.papers | where: 'slug', include.id | first -%}
+{%- capture title_link -%}
+  <a href="{{ paper.url | relative_url }}">{{ paper.title | escape }}</a>
+{%- endcapture -%}
+{{- title_link -}}
